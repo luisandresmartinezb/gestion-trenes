@@ -1,59 +1,122 @@
-# GestionTrenes
+Enunciado:
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.2.
+Proyecto: Gestión de Trenes
+Una aplicación para gestionar trenes y sus horarios. Los usuarios podrán visualizar una lista de trenes, agregar nuevos trenes, y consultar horarios. También incluye funcionalidad para filtrar por nombre del tren.
 
-## Development server
+Especificaciones:
+1.	DataSource:
+trains = [
+    {
+      id: 1,
+      name: 'intercity express',
+      departure: new Date('2025-01-15T08:30:00'),
+      destination: 'Madrid',
+    },
+    {
+      id: 2,
+      name: regional commuter,
+      departure: new Date('2025-01-15T10:45:00'),
+      destination: 'Barcelona',
+    },
+    {
+      id: 3,
+      name: high speed train,
+      departure: new Date('2025-01-14T18:15:00'),
+      destination: 'Sevilla',
+    },
+    {
+      id: 4,
+      name: 'night sleeper',
+      departure: new Date('2025-01-16T23:30:00'),
+      destination: 'Valencia',
+    },
+    {
+      id: 5,
+      name: freight carrier,
+      departure: new Date('2025-01-15T04:00:00'),
+      destination: 'Bilbao',
+    },
+  ];
 
-To start a local development server, run:
+2.	Componentes
+a.	AppComponent: Punto de entrada de la aplicación
+b.	TrainListComponent: Listado de trenes.
+c.	TrainFormComponent: Formulario para agregar o editar un tren
+d.	HeaderComponent: Encabezado con titulo
+3.	Directivas
+a.	Directivas Buil-in:
+i.	*ngFor y *ngIf para mostrar dinámicamente los trenes
+ii.	[ngClass] y [ngStyle] para personalizar estilos
+b.	Directivas Atributo:
+i.	HighlightDirective: Resalta trenes con horarios próximos al pasar el mouse
+4.	Pipes
+a.	Custom Pipes: 
+i.	TrainNamePipe: para formatear nombres del tren (iniciales en mayúsculas).
+ii.	TrainStatusPipe: interpreta el estado de un tren basándose en su hora de salida: “On Time” si la hora de salida está por llegar. “Departed” si la hora de salida ya pasó
+b.	Buil-in Pipes: date y uppercase
+5.	Formularios
+a.	Formulario para agregar o editar información de trenes
+6.	Eventos y Data Binding
+a.	Event Binding: botones para editar y eliminar trenes
+b.	Two-way Binding: Enlazar datos del formulario
 
-```bash
-ng serve
-```
+****************************************************************************************
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+# 🚆 Gestión de Trenes - Angular
 
-## Code scaffolding
+Aplicación desarrollada con Angular para gestionar trenes y horarios.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 📌 Funcionalidades
 
-```bash
-ng generate component component-name
-```
+- Visualizar listado de trenes
+- Filtrar trenes por nombre
+- Añadir nuevos trenes
+- Editar trenes existentes
+- Eliminar trenes con confirmación
+- Validar campos obligatorios
+- Mostrar estado del tren:
+  - A tiempo
+  - Salido
+- Uso de pipes personalizados
+- Uso de directiva personalizada con hover
+- Fondo personalizado con imagen
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🧱 Estructura del proyecto
 
-```bash
-ng generate --help
-```
+```txt
+src/
+  app/
+    components/
+      header/
+        header.ts
+        header.html
+        header.css
+      train-list/
+        train-list.ts
+        train-list.html
+        train-list.css
+      train-form/
+        train-form.ts
+        train-form.html
+        train-form.css
 
-## Building
+    directives/
+      highlight.ts
 
-To build the project run:
+    models/
+      train.models.ts
 
-```bash
-ng build
-```
+    pipes/
+      train-name.pipe.ts
+      train-status.pipe.ts
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+    app.ts
+    app.html
+    app.css
+    app.config.ts
 
-## Running unit tests
+  public/
+    train-bg.jpg
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+  styles.css
+  main.ts
