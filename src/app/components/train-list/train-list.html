@@ -1,0 +1,28 @@
+<h2>Listado de Trenes</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Salida</th>
+      <th>Destino</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let train of trains" appHighlight>
+      <td>{{ train.name | trainName }}</td>
+      <td>{{ train.departure | date:'dd/MM/yyyy HH:mm' }}</td>
+      <td>{{ train.destination }}</td>
+      <td>
+        <strong>{{ train.departure | trainStatus }}</strong>
+      </td>
+      <td>
+        <button (click)="editTrain.emit(train)">Editar</button>
+        <button (click)="deleteTrain.emit(train.id)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,14 @@
+<div class="form-container">
+  <h2>Agregar / Editar Tren</h2>
+
+  <label>Nombre:</label>
+  <input type="text" [(ngModel)]="train.name" placeholder="Nuevo Tren" />
+
+  <label>Salida:</label>
+  <input type="datetime-local" [(ngModel)]="train.departure" />
+
+  <label>Destino:</label>
+  <input type="text" [(ngModel)]="train.destination" placeholder="Ciudad" />
+
+  <button class="save-btn" (click)="submitForm()">Guardar</button>
+</div>
